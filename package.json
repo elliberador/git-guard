@@ -1,0 +1,94 @@
+{
+  "name": "git-user-guard",
+  "displayName": "Git User Guard",
+  "description": "Ensures git user.name and user.email are configured before allowing commit or push",
+  "version": "0.1.0",
+  "publisher": "elliberador",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "license": "MIT",
+  "keywords": ["git", "commit", "push", "user", "config", "guard"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elliberador/vscode-git-user-guard"
+  },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "git-user-guard.checkAndCommit",
+        "title": "Git: Commit (with user check)"
+      },
+      {
+        "command": "git-user-guard.checkAndPush",
+        "title": "Git: Push (with user check)"
+      },
+      {
+        "command": "git-user-guard.configureUser",
+        "title": "Git User Guard: Configure Git User"
+      },
+      {
+        "command": "git-user-guard.checkCredentials",
+        "title": "Git User Guard: Check Git Credentials"
+      },
+      {
+        "command": "git-user-guard.installHooks",
+        "title": "Git User Guard: Install Terminal Hooks"
+      },
+      {
+        "command": "git-user-guard.removeHooks",
+        "title": "Git User Guard: Remove Terminal Hooks"
+      }
+    ],
+    "configuration": {
+      "title": "Git User Guard",
+      "properties": {
+        "gitUserGuard.enforceScope": {
+          "type": "string",
+          "enum": ["global", "local", "any"],
+          "default": "any",
+          "description": "Which git config scope must have user set. 'any' accepts either global or local."
+        },
+        "gitUserGuard.blockOnMissing": {
+          "type": "boolean",
+          "default": true,
+          "description": "Block the operation entirely if user is not configured (vs. just warn)."
+        },
+        "gitUserGuard.allowedName": {
+          "type": "string",
+          "default": "",
+          "description": "Required git user.name for this workspace. Leave empty to allow any name. Set per-repo in .vscode/settings.json."
+        },
+        "gitUserGuard.allowedEmail": {
+          "type": "string",
+          "default": "",
+          "description": "Required git user.email for this workspace. Leave empty to allow any email. Set per-repo in .vscode/settings.json."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "git-user-guard.checkAndCommit",
+        "key": "ctrl+alt+g ctrl+alt+c",
+        "mac": "cmd+alt+g cmd+alt+c"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.0"
+  }
+}
